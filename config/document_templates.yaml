@@ -1,0 +1,82 @@
+# Document Templates Configuration
+# Defines structure, fields, and validation rules for each document type
+
+documents:
+  aadhaar:
+    name: "Aadhaar Card"
+    dimensions:
+      width_mm: 85.6
+      height_mm: 53.98
+    aspect_ratio: 1.585
+    colors:
+      primary: [0, 51, 102]  # RGB - Dark blue
+      secondary: [255, 255, 255]  # White
+    layout:
+      regions:
+        - name: "header"
+          bbox: [0.0, 0.0, 1.0, 0.15]  # Normalized coordinates [x1, y1, x2, y2]
+        - name: "photo"
+          bbox: [0.05, 0.2, 0.3, 0.6]
+        - name: "qr_code"
+          bbox: [0.7, 0.7, 0.95, 0.95]
+        - name: "text_area"
+          bbox: [0.35, 0.2, 0.95, 0.7]
+    required_fields:
+      - name
+      - dob
+      - gender
+      - aadhaar_number
+      - address
+      - photo
+      - qr_code
+    field_patterns:
+      name:
+        regex: r"Name[:\s]+([A-Z\s]+)"
+        validation: "alphabetic"
+      dob:
+        regex: r"DOB[:\s]+(\d{2}/\d{2}/\d{4})"
+        validation: "date"
+        format: "DD/MM/YYYY"
+      gender:
+        regex: r"Gender[:\s]+(MALE|FEMALE|M|F)"
+        validation: "enum"
+        values: ["MALE", "FEMALE", "M", "F"]
+      aadhaar_number:
+        regex: r"(\d{4}\s\d{4}\s\d{4})"
+        validation: "checksum"
+        length: 12
+      address:
+        regex: r"Address[:\s]+(.+)"
+        validation: "text"
+    qr_code:
+      format: "xml"
+      position: "bottom_right"
+      verify_with_fields: ["aadhaar_number", "name"]
+    quality_requirements:
+      min_dpi: 300
+      max_blur: 100
+      brightness_range: [0.4, 0.6]
+  
+  # Template for PAN Card (to be implemented later)
+  pan:
+    name: "PAN Card"
+    dimensions:
+      width_mm: 85.6
+      height_mm: 53.98
+    aspect_ratio: 1.585
+    colors:
+      primary: [0, 0, 139]  # Dark blue
+    required_fields:
+      - name
+      - father_name
+      - dob
+      - pan_number
+      - photo
+      - signature
+    field_patterns:
+      pan_number:
+        regex: r"([A-Z]{5}\d{4}[A-Z]{1})"
+        validation: "format"
+        format: "ABCDE1234F"
+  
+  # Add more document types here as they are implemented

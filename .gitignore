@@ -1,0 +1,127 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# MLflow
+mlruns/
+mlflow.db
+mlflow.db-journal
+!mlruns/.gitkeep
+
+# DVC
+.dvc/
+.dvcignore
+*.dvc
+
+# Models and checkpoints
+models/*.pth
+models/*.h5
+models/*.pb
+models/*.onnx
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+models/registry/*
+!models/registry/.gitkeep
+models/document_classifier/*
+!models/document_classifier/.gitkeep
+models/document_classifier/aadhaar/*
+!models/document_classifier/aadhaar/.gitkeep
+
+# Data (keep structure, ignore actual data)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/training/*/images/*
+!data/training/*/images/.gitkeep
+data/training/*/annotations/*
+!data/training/*/annotations/.gitkeep
+data/validation/*
+!data/validation/.gitkeep
+data/test/*
+!data/test/.gitkeep
+
+# Logs
+logs/
+*.log
+!logs/.gitkeep
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre
+.pyre/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.dockerignore
+
+# Kubernetes secrets
+k8s/*/secrets.yaml
+
+# Prometheus data
+monitoring/prometheus/data/*
+
+# Grafana data
+monitoring/grafana/data/*

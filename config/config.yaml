@@ -1,0 +1,69 @@
+# Configuration Example
+# Copy this to config.yaml and update with your settings
+
+environment: development  # development, staging, production
+
+pipeline:
+  enable_modules:
+    - preprocessing
+    - quality
+    - classification
+    - extraction
+    - forensic
+    - scoring
+  
+  quality:
+    min_dpi: 300
+    max_blur_threshold: 100
+    brightness_range: [0.4, 0.6]
+    min_contrast: 0.3
+    skew:
+      max_angle: 2  # degrees
+  
+  forensic:
+    enable_exif_check: true
+    enable_pattern_analysis: true
+    enable_pdf_analysis: true
+    enable_tampering_detection: true
+    weights:
+      exif: 0.15
+      pattern: 0.20
+      tampering: 0.30
+      pdf: 0.15
+      signature: 0.20
+  
+  scoring:
+    weights:
+      quality: 0.3
+      authenticity: 0.4
+      completeness: 0.2
+      verification: 0.1
+
+mlflow:
+  tracking_uri: file://./mlruns
+  experiment_name: default
+  registry_uri: file://./models/registry
+
+training:
+  batch_size: 32
+  epochs: 10
+  learning_rate: 0.001
+  enable_gpu: false
+  checkpoint_dir: ./models/checkpoints
+  save_best_only: true
+
+model:
+  cache_dir: ./models/cache
+  document_types:
+    - aadhaar  # Start with Aadhaar, add more later
+  # Optional: use a trained MLflow classifier for document type instead of handler-based.
+  # Falls back to handler-based if model cannot be loaded.
+  use_mlflow_classifier: false
+  registry_model_name: DocumentClassifier
+  registry_stage: Production
+  image_size: 384
+
+logging:
+  level: INFO
+  file: ./logs/app.log
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

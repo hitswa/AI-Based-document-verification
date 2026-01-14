@@ -1,0 +1,38 @@
+version: "3.8"
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=development
+    volumes:
+      # Persist MLflow runs and allow configs to be edited without rebuild
+      - ../mlruns:/app/mlruns
+      - ../config:/app/config
+      - ../models:/app/models
+    depends_on:
+      - mlflow
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:latest
+    ports:
+      - "5000:5000"
+    command: >
+      mlflow ui
+      --backend-store-uri file:///mlflow/mlruns
+      --host 0.0.0.0
+      --port 5000
+    volumes:
+      - ../mlruns:/mlflow/mlruns
+
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9090:9090"
+    volumes:
+      - ../monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+
